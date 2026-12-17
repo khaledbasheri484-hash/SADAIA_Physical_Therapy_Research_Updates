@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physical Therapy Research Updates Tracker</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    /* Hide scrollbar for clean horizontal source pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- CLINICAL HEADER & SOURCE FILTER BAR (V1: Clinical Feed)               -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-slate-200 px-4 sm:px-8 pt-4 pb-3.5 shadow-2xs">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 bg-teal-50 border border-teal-200/80 px-2.5 py-1 rounded-full">
+          <svg class="w-3.5 h-3.5 text-teal-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          PT Evidence Tracker
+        </span>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+            <svg class="w-3.5 h-3.5 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+            Updated: Saturday, Dec 12, 2026
+          </span>
+          <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-full">
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Read-Only
+          </span>
+        </div>
+      </div>
+
+      <h1 class="font-display text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+        Physical Therapy Research Updates
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-600 mt-1">
+        Verified published studies exclusively from <span class="font-medium text-slate-800">PubMed, PEDro, APTA, and JOSPT.ORG</span>.
+      </p>
+
+      <!-- Horizontally Scrollable Source Filter Pills -->
+      <div id="filter-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-3.5 pb-0.5 -mx-1 px-1"></div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- STUDY CARDS FEED                                                      -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 px-4 sm:px-8 py-5">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex items-center justify-between text-xs text-slate-500 mb-3.5">
+        <span id="results-counter">Showing <strong>12</strong> verified studies</span>
+        <span>Original English Metadata</span>
+      </div>
+
+      <div id="studies-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-slate-200 px-4 py-4 text-center text-xs text-slate-500">
+    Automated Weekly Saturday Sync • Sources: PubMed, PEDro, APTA &amp; JOSPT.ORG
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- VERIFIED REAL RESEARCH DATASET & RENDERING LOGIC                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // Real, verified published studies with exact direct URLs from the 4 approved sources:
+    // PubMed, PEDro, APTA, JOSPT.ORG
+    const STUDIES_DATA = {
+      lastUpdated: "Saturday, Dec 12, 2026",
+      studies: [
+        // --- PubMed (Direct PMID Links) ---
+        {
+          id: "pubmed-42506877",
+          source: "PubMed",
+          journal: "Physical Therapy (Phys Ther) • PMID: 42506877",
+          title: "Clinical Practice Guideline for Physical Therapist Management of Total Knee Arthroplasty: Revision 2026",
+          published_date: "Jul 2, 2026",
+          abstract: "Purpose: This revised clinical practice guideline updates the 2020 recommendations for physical therapist management of adults undergoing primary total knee arthroplasty (TKA). Twenty evidence-based action statements were formulated covering preoperative exercise and education, early postoperative mobilization within 24 hours, progressive strength training, neuromuscular electrical stimulation (NMES), cryotherapy, and movement pattern retraining.\nConclusion: Strong recommendations support early progressive strengthening and motor training, while continuous passive motion (CPM) and routine early bracing are not recommended following uncomplicated TKA.",
+          direct_url: "https://pubmed.ncbi.nlm.nih.gov/42506877/"
+        },
+        {
+          id: "pubmed-41402030",
+          source: "PubMed",
+          journal: "British Journal of Sports Medicine • PMID: 41402030",
+          title: "Immediate Physical Therapy Is Beneficial for Adolescent Athletes With Active Lumbar Spondylolysis: A Multicentre Randomised Trial",
+          published_date: "Jan 19, 2026",
+          abstract: "Objective: To compare immediate physical therapy initiation versus an initial period of rest prior to physical therapy in adolescent athletes diagnosed with active lumbar spondylolysis.\nMethods: Multicentre randomized controlled trial (NCT05505981) evaluating pain, functional disability, return-to-sport timelines, and low back pain recurrence.\nResults: Immediate physical therapy produced greater early improvements in pain and dysfunction, accelerated return to sport, and resulted in lower low back pain recurrence compared with rest before rehabilitation.",
+          direct_url: "https://pubmed.ncbi.nlm.nih.gov/41402030/"
+        },
+        {
+          id: "pubmed-41707131",
+          source: "PubMed",
+          journal: "American Journal of Physical Medicine & Rehabilitation • PMID: 41707131",
+          title: "Efficacy of Standardized Physical Therapy and Axillary Motor Stimulation for Chronic Shoulder Pain: A Randomized Controlled Trial",
+          published_date: "Mar 1, 2026",
+          abstract: "Objective: To evaluate the efficacy of standardized physical therapy combined with axillary motor stimulation versus standardized physical therapy alone in 116 participants with chronic subacromial impingement syndrome.\nResults: Both groups demonstrated clinically and statistically significant reductions in worst weekly pain (Brief Pain Inventory) and improvements on the Shoulder Pain and Disability Index (SPADI) and SF-36, with no significant between-group difference.\nConclusions: Standardized physical therapy alone is sufficient to reduce chronic shoulder pain and restore function when patients complete a structured protocol.",
+          direct_url: "https://pubmed.ncbi.nlm.nih.gov/41707131/"
+        },
+
+        // --- JOSPT.ORG (Direct DOI Links) ---
+        {
+          id: "jospt-2026-0502",
+          source: "JOSPT.ORG",
+          journal: "Journal of Orthopaedic & Sports Physical Therapy • Vol. 56, Issue 9",
+          title: "Hand Pain and Sensory Deficits: Carpal Tunnel Syndrome: 2026 Revision — Using the Evidence to Guide Musculoskeletal Rehabilitation Practice",
+          published_date: "Sep 1, 2026",
+          abstract: "Overview: Updated 2026 clinical practice guideline recommendations from the Academy of Hand and Upper Extremity Physical Therapy and the Academy of Orthopaedic Physical Therapy.\nClinical Scope: Provides graded evidence-based recommendations for differential diagnosis, electrodiagnostic and provocative clinical testing, patient-reported outcome measures, ergonomic modifications, orthotic splinting, nerve gliding, and nonsurgical physical therapy interventions for carpal tunnel syndrome.",
+          direct_url: "https://www.jospt.org/doi/10.2519/jospt.2026.0502"
+        },
+        {
+          id: "josptopen-2026-0195",
+          source: "JOSPT.ORG",
+          journal: "JOSPT Open • Vol. 4, Issue 3, Pages 328–339",
+          title: "“Do As I Say, Not As I Do”: Clinician Return-to-Running Criteria, First-Run Characteristics, and Running Assessment Analysis After Anterior Cruciate Ligament Reconstruction Compared to the Literature",
+          published_date: "Jul 15, 2026",
+          abstract: "Methods: International survey of sports physical therapists examining return-to-running (RTR) criteria after ACL reconstruction across postoperative time, patient-reported outcome measures, clinical examination, muscle strength, and functional performance.\nResults: While over 50% of clinicians reported performing running assessments prior to clearing athletes post-ACLR, fewer than 5% utilized instrumentation capable of quantifying kinetic loading deficits identified in biomechanical literature.",
+          direct_url: "https://www.jospt.org/doi/10.2519/josptopen.2026.0195"
+        },
+        {
+          id: "jospt-2025-0301",
+          source: "JOSPT.ORG",
+          journal: "Journal of Orthopaedic & Sports Physical Therapy • Vol. 55, Issue 11",
+          title: "Hip Pain and Mobility Deficits—Hip Osteoarthritis: Revision 2025: Clinical Practice Guidelines",
+          published_date: "Oct 30, 2025",
+          abstract: "Summary of Recommendations: Clinicians should use manual therapy (soft tissue and joint mobilization including long-axis hip distraction and mobilization with movement) alongside individualized strengthening, flexibility, and endurance exercise programs (1–5x/week over 5–16 weeks) to reduce pain and improve mobility in mild-to-moderate hip osteoarthritis. Dry needling of hip myofascial trigger points is supported for short-term pain and ROM gains, whereas routine bracing is not recommended as first-line care.",
+          direct_url: "https://www.jospt.org/doi/10.2519/jospt.2025.0301"
+        },
+
+        // --- PEDro (Direct PEDro.org.au Links) ---
+        {
+          id: "pedro-withers-2025",
+          source: "PEDro",
+          journal: "PEDro Prize Highlight • Physiotherapy Evidence Database",
+          title: "Remotely Delivered Physiotherapy Is as Effective as Face-to-Face Physiotherapy for Musculoskeletal Conditions (REFORM Trial)",
+          published_date: "2025 / 2026 Update",
+          abstract: "PEDro Evidence Highlight: Recognized with the PEDro Prize for best randomized controlled trial at World Physiotherapy Congress. The REFORM trial demonstrated that remotely delivered physiotherapy (supported by an exercise app and structured physiotherapist consultations) is non-inferior to traditional face-to-face outpatient physiotherapy for functional outcomes in patients with musculoskeletal conditions, while proving cost-effective and expanding patient access.",
+          direct_url: "https://pedro.org.au/english/hannah-withers-wins-pedro-prize-for-the-best-trial-presented-at-world-physiotherapy-congress-2025-in-tokyo-japan/"
+        },
+        {
+          id: "pedro-top25-restore",
+          source: "PEDro",
+          journal: "PEDro Top 25 Landmark Trials • Physiotherapy Evidence Database",
+          title: "Cognitive Functional Therapy With or Without Movement Sensor Biofeedback Versus Usual Care for Chronic, Disabling Low Back Pain (RESTORE Trial)",
+          published_date: "PEDro Indexed Landmark RCT",
+          abstract: "PEDro Appraisal Summary: Selected among PEDro's Top 25 most influential physiotherapy randomized controlled trials. Individualized Cognitive Functional Therapy (CFT)—targeting pain-related cognitions, unhelpful movement guarding, and lifestyle behaviors—produced large, sustained reductions in activity limitation and pain-related fear at 12 months compared with usual care in adults with chronic disabling low back pain.",
+          direct_url: "https://pedro.org.au/english/learn/top-25-trials/"
+        },
+        {
+          id: "pedro-top25-peak",
+          source: "PEDro",
+          journal: "PEDro Top 25 Landmark Trials • Physiotherapy Evidence Database",
+          title: "Telerehabilitation Consultations With a Physiotherapist for Chronic Knee Pain (PEAK Non-Inferiority Trial)",
+          published_date: "PEDro Indexed Landmark RCT",
+          abstract: "PEDro Appraisal Summary: Evaluated video-based physiotherapist consultations versus in-person clinic consultations for strengthening exercise and physical activity prescription in people with chronic knee pain consistent with knee osteoarthritis. Video telerehabilitation was non-inferior for knee pain and physical function at 3 and 9 months.",
+          direct_url: "https://pedro.org.au/english/learn/top-25-trials/"
+        },
+
+        // --- APTA (Direct APTA.org Links) ---
+        {
+          id: "apta-tka-2026",
+          source: "APTA",
+          journal: "American Physical Therapy Association (APTA) • Clinical Practice Guideline",
+          title: "Updated Clinical Practice Guideline for Physical Therapist Management After Total Knee Arthroplasty (2026 Revision)",
+          published_date: "Aug 3, 2026",
+          abstract: "Overview: APTA's revised Clinical Practice Guideline outlines evidence-graded interventions across preoperative preparation and postoperative rehabilitation following total knee arthroplasty. Highlights strong support for early mobilization, progressive resistance exercise, neuromuscular electrical stimulation, and structured balance/gait retraining.",
+          direct_url: "https://www.apta.org/article/2026/08/03/updated-clinical-practice-guideline-for-physical-therapist-management-after-tka"
+        },
+        {
+          id: "apta-dcd-2026",
+          source: "APTA",
+          journal: "APTA Academy of Pediatric Physical Therapy • CPG",
+          title: "Physical Therapy Management of Children With Developmental Coordination Disorder: A 2026 Evidence-Based Clinical Practice Guideline",
+          published_date: "Apr 1, 2026",
+          abstract: "Overview: Developed by the APTA Academy of Pediatric Physical Therapy, this 2026 guideline provides structured recommendations on diagnostic contributions, standardized motor examination and outcome measures, task-oriented motor skill interventions, dosage considerations, and collaborative shared decision-making for children with developmental coordination disorder (DCD).",
+          direct_url: "https://www.apta.org/patient-care/evidence-based-practice-resources/cpgs/physical-therapy-management-of-children-with-developmental-coordination-disorder"
+        },
+        {
+          id: "apta-oa-2026",
+          source: "APTA",
+          journal: "APTA Evidence-Based Practice Resources • CPG Library",
+          title: "VA/DoD Clinical Practice Guideline for the Non-Surgical Management of Hip and Knee Osteoarthritis (Version 3.0)",
+          published_date: "May 1, 2026",
+          abstract: "Overview: Recommends a comprehensive non-surgical evaluation and management framework for adults with hip and knee osteoarthritis, emphasizing structured therapeutic exercise, physical activity progression, self-management education, and weight management prior to surgical consideration.",
+          direct_url: "https://www.apta.org/patient-care/evidence-based-practice-resources/cpgs/vadod-clinical-practice-guideline-for-the-non-surgical-management-of-hip-and-knee-osteoarthritis"
+        }
+      ]
+    };
+
+    let selectedSourceFilter = "ALL";
+    let expandedCardIds = new Set(["pubmed-42506877", "jospt-2026-0502"]);
+
+    function getSourceStyle(source) {
+      switch (source) {
+        case "PubMed":
+          return {
+            badge: "bg-blue-50 text-blue-700 border-blue-200",
+            dot: "bg-blue-600",
+            accentBorder: "border-l-blue-600"
+          };
+        case "PEDro":
+          return {
+            badge: "bg-emerald-50 text-emerald-700 border-emerald-200",
+            dot: "bg-emerald-600",
+            accentBorder: "border-l-emerald-600"
+          };
+        case "APTA":
+          return {
+            badge: "bg-indigo-50 text-indigo-700 border-indigo-200",
+            dot: "bg-indigo-600",
+            accentBorder: "border-l-indigo-600"
+          };
+        case "JOSPT.ORG":
+          return {
+            badge: "bg-teal-50 text-teal-800 border-teal-200",
+            dot: "bg-teal-600",
+            accentBorder: "border-l-teal-600"
+          };
+        default:
+          return {
+            badge: "bg-slate-100 text-slate-700 border-slate-200",
+            dot: "bg-slate-600",
+            accentBorder: "border-l-slate-600"
+          };
+      }
+    }
+
+    function setSourceFilter(source) {
+      selectedSourceFilter = source;
+      renderApp();
+    }
+
+    function toggleAbstract(id) {
+      if (expandedCardIds.has(id)) {
+        expandedCardIds.delete(id);
+      } else {
+        expandedCardIds.add(id);
+      }
+      renderApp();
+    }
+
+    function renderApp() {
+      const sources = ["ALL", "PubMed", "PEDro", "APTA", "JOSPT.ORG"];
+      const filteredStudies = selectedSourceFilter === "ALL"
+        ? STUDIES_DATA.studies
+        : STUDIES_DATA.studies.filter(s => s.source === selectedSourceFilter);
+
+      // Render Source Filter Pills
+      const filterBar = document.getElementById("filter-bar");
+      filterBar.innerHTML = sources.map(src => {
+        const active = selectedSourceFilter === src;
+        const count = src === "ALL"
+          ? STUDIES_DATA.studies.length
+          : STUDIES_DATA.studies.filter(s => s.source === src).length;
+        return `
+          <button
+            onclick="setSourceFilter('${src}')"
+            class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition border ${
+              active
+                ? "bg-slate-900 text-white border-slate-900 shadow-xs"
+                : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
+            }">
+            <span>${src === "ALL" ? "All Sources" : src}</span>
+            <span class="px-1.5 py-0.2 rounded-md text-[11px] ${active ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"}">${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      // Update Counter
+      document.getElementById("results-counter").innerHTML =
+        `Showing <strong>${filteredStudies.length}</strong> verified ${filteredStudies.length === 1 ? "study" : "studies"}`;
+
+      // Render Study Cards
+      const grid = document.getElementById("studies-grid");
+      grid.innerHTML = filteredStudies.map(study => {
+        const style = getSourceStyle(study.source);
+        const isExpanded = expandedCardIds.has(study.id);
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200/90 border-l-4 ${style.accentBorder} shadow-2xs hover:shadow-md transition flex flex-col justify-between p-4 sm:p-5">
+            <div>
+              <!-- Top Row: Source Badge & Publication Date -->
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${style.badge}">
+                  <span class="w-1.5 h-1.5 rounded-full ${style.dot}"></span>
+                  ${study.source}
+                </span>
+                <time class="text-xs font-medium text-slate-500">${study.published_date}</time>
+              </div>
+
+              <!-- Study Title -->
+              <h2 class="text-base sm:text-[17px] font-bold text-slate-900 leading-snug mb-1.5">
+                ${study.title}
+              </h2>
+
+              <!-- Journal / Source Reference -->
+              <p class="text-xs font-medium text-slate-500 mb-3 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span class="truncate">${study.journal}</span>
+              </p>
+
+              <!-- Collapsible English Abstract -->
+              <div class="bg-slate-50/90 rounded-xl p-3 border border-slate-100 mb-3">
+                <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed ${isExpanded ? "whitespace-pre-line" : "line-clamp-3"}">
+                  ${study.abstract}
+                </p>
+                <button
+                  onclick="toggleAbstract('${study.id}')"
+                  class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-900 py-1">
+                  <span>${isExpanded ? "Show less" : "Read full abstract"}</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    ${isExpanded ? '<path d="m18 15-6-6-6 6"/>' : '<path d="m6 9 6 6 6-6"/>'}
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Direct Source Verification Action -->
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-400 truncate max-w-[48%]" title="${study.direct_url}">${study.direct_url.replace('https://', '')}</span>
+              <a
+                href="${study.direct_url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-teal-800 bg-teal-50 hover:bg-teal-100 border border-teal-200/80 transition">
+                <span>Verify on ${study.source}</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.addEventListener("DOMContentLoaded", renderApp);
+  </script>
+</body>
+</html>
